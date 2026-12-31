@@ -1,6 +1,7 @@
 import React from 'react';
 import {MapBrowserEvent} from 'ol';
 import {ObjectEvent} from 'ol/Object';
+import type {DragBoxEvent} from 'ol/interaction/DragBox';
 import {default as DragZoom} from 'ol/interaction/DragZoom';
 
 import {default as RBaseInteraction} from './RBaseInteraction';
@@ -24,7 +25,15 @@ export interface RDragZoomProps {
     /** Minimum area that can be selected
      * @default 64 */
     minArea?: number;
-    /** Called on every change */
+    /** Called when the user starts dragging the zoom box. */
+    onBoxStart?: (this: RDragZoom, e: DragBoxEvent) => void;
+    /** Called as the user drags the zoom box. */
+    onBoxDrag?: (this: RDragZoom, e: DragBoxEvent) => void;
+    /** Called when the box is accepted and zooming starts. */
+    onBoxEnd?: (this: RDragZoom, e: DragBoxEvent) => void;
+    /** Called when the zoom box is canceled. */
+    onBoxCancel?: (this: RDragZoom, e: DragBoxEvent) => void;
+    /** Called when the interaction revision changes. Use onBoxDrag for box movement. */
     onChange?: (this: RDragZoom, e: ObjectEvent) => void;
 }
 
